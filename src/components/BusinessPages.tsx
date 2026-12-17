@@ -390,15 +390,35 @@ export const DataPlatformPage: React.FC<SecondaryPageProps> = ({
             </span>
           </div>
           <p className="text-xs text-[#9BB5AE] leading-relaxed">
-            Point BusinessOS to your Kaggle T4 GPU notebook endpoint (via Ngrok) for open-weights LLM executive briefings.
+            Run our open-weights LLM worker (`Qwen2.5-3B-Instruct`) on a free Kaggle T4 GPU and connect it directly to BusinessOS.
           </p>
           <input
             type="url"
             value={kaggleUrl}
             onChange={(e) => setKaggleUrl(e.target.value)}
-            placeholder="https://xxxx.ngrok-free.app (optional Kaggle LLM worker URL)"
+            placeholder="https://xxxx.trycloudflare.com (Kaggle GPU Worker URL)"
             className="w-full bg-[#070D0B] border border-[rgba(94,234,212,0.18)] rounded-xl px-3.5 py-2 text-xs text-[#E6F4F1] font-mono outline-none"
           />
+          <div className="p-3.5 rounded-xl bg-[#070D0B] border border-[rgba(94,234,212,0.1)] space-y-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-xs font-semibold text-emerald-300">
+                Kaggle GPU Setup Guide
+              </span>
+              <a
+                href="/kaggle/businessos_llm_agent_worker.ipynb"
+                download="businessos_llm_agent_worker.ipynb"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-400 hover:bg-emerald-300 text-[#05211B] text-[11px] font-semibold"
+              >
+                <Download className="w-3.5 h-3.5" /> Download Notebook (.ipynb)
+              </a>
+            </div>
+            <ol className="list-decimal list-inside space-y-1 text-[11px] text-[#9BB5AE]">
+              <li>Download <code className="text-emerald-300">businessos_llm_agent_worker.ipynb</code> above.</li>
+              <li>Open <strong className="text-[#E6F4F1]">kaggle.com</strong> → New Notebook → File → Import Notebook.</li>
+              <li>In Notebook Settings, enable <strong className="text-[#E6F4F1]">Accelerator: GPU T4 x2</strong> and <strong className="text-[#E6F4F1]">Internet: On</strong>.</li>
+              <li>Click <strong className="text-[#E6F4F1]">Run All</strong> and paste the printed <code className="text-cyan-300">https://*.trycloudflare.com</code> URL above.</li>
+            </ol>
+          </div>
         </div>
       </div>
 

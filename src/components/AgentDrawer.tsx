@@ -140,6 +140,36 @@ export const AgentDrawer: React.FC<AgentDrawerProps> = ({
       }
     }
 
+    if ((aiProvider === 'kaggle' || (aiProvider === 'auto' && kaggleUrl.trim())) && kaggleUrl.trim()) {
+      try {
+        const totalVis = campaigns.reduce((s, c) => s + c.visitors, 0);
+        const totalCon = campaigns.reduce((s, c) => s + c.contacts, 0);
+        const summary = `Visitors=${totalVis}, Contacts=${totalCon}, Campaigns=${campaigns.length}, Channels=${JSON.stringify(channels)}`;
+        const kRes = await fetch(`${kaggleUrl.replace(/\/$/, '')}/infer`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ prompt: `Telemetry: ${summary}\nQuestion: ${trimmed}` }),
+        });
+        if (kRes.ok) {
+          const kData = await kRes.json();
+          setMessages((prev) => [
+            ...prev,
+            {
+              id: `a-${Date.now()}`,
+              role: 'assistant',
+              agentName: 'Kaggle GPU LLM Worker',
+              content: kData.response || 'Completed.',
+              timestamp: nowLabel,
+            },
+          ]);
+          setLoading(false);
+          return;
+        }
+      } catch {
+        // Fall through to FastAPI / Local
+      }
+    }
+
     if (aiProvider !== 'local') {
       try {
         const res = await fetch('/api/agent/query', {
